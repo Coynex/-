@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的周年纪念 | 爱你的每一天</title>
+  <!-- 引入Tailwind CSS（样式框架） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome（爱心/图标） -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 自定义样式配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            love: {
+              pink: '#FF6B8B',    // 浪漫粉
+              purple: '#9C27B0',  // 温柔紫
+              light: '#FFF5F7',   // 浅底
+            },
+            neutral: '#F9FAFB',
+          },
+          fontFamily: {
+            romantic: ['"Segoe UI"', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .heart-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .photo-hover {
+        transition: all 0.5s ease;
+      }
+      .photo-hover:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 25px -5px rgba(255,107,139,0.3);
+      }
+      .bg-gradient-love {
+        background: linear-gradient(135deg, #FF6B8B 0%, #9C27B0 100%);
+      }
+    }
+
+    /* 爱心浮动动画 */
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+  </style>
+</head>
+<body class="font-romantic bg-neutral text-gray-800 min-h-screen">
+  <!-- 顶部横幅（浪漫渐变+爱心装饰） -->
+  <header class="bg-gradient-love text-white py-16 md:py-24 relative overflow-hidden">
+    <!-- 背景爱心装饰（透明） -->
+    <div class="absolute inset-0 opacity-10">
+      <i class="fa fa-heart absolute top-10 left-10 text-5xl heart-float" style="animation-delay: 0s;"></i>
+      <i class="fa fa-heart absolute top-20 right-20 text-4xl heart-float" style="animation-delay: 0.5s;"></i>
+      <i class="fa fa-heart absolute bottom-10 left-1/4 text-6xl heart-float" style="animation-delay: 1s;"></i>
+      <i class="fa fa-heart absolute bottom-20 right-1/3 text-3xl heart-float" style="animation-delay: 1.5s;"></i>
+    </div>
+    
+    <div class="container mx-auto px-4 text-center relative z-10">
+      <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-4 text-shadow">
+        <!-- 可编辑：替换成你们的纪念主题 -->
+        我们的1周年纪念
+      </h1>
+      <p class="text-[clamp(1rem,2vw,1.2rem)] opacity-90 mb-8 max-w-2xl mx-auto">
+        <!-- 可编辑：替换成你们的专属文案 -->
+        天无二日，我心中只有你一个太阳 ❤️
+      </p>
+      <!-- 纪念天数显示 -->
+      <div class="bg-white/20 backdrop-blur-sm inline-block px-6 py-3 rounded-full">
+        <p class="text-lg md:text-xl font-medium">
+          <i class="fa fa-calendar-check-o mr-2"></i>
+          已相爱 <span id="loveDays" class="font-bold text-xl">0</span> 天
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容区 -->
+  <main class="container mx-auto px-4 py-12 md:py-16">
+    <!-- 第一部分：纪念文案（可编辑） -->
+    <section class="max-w-3xl mx-auto mb-16">
+      <div class="bg-white rounded-2xl shadow-lg p-8 md:p-10 border border-love-pink/10">
+        <h2 class="text-2xl md:text-3xl font-bold text-love-pink mb-6 flex items-center">
+          <i class="fa fa-heart text-love-pink mr-3 heart-float" style="animation-delay: 0.3s;"></i>
+          致我最爱的你
+        </h2>
+        <div class="prose prose-lg max-w-none text-gray-700 space-y-4">
+          <!-- 可编辑：下面的文字全部替换成你想对她说的话 -->
+          <p>亲爱的宝宝：</p>
+          <p>今天是我们在一起的第一周年，回想这一年的点点滴滴，每一个瞬间都充满了幸福和温暖。</p>
+          <p>还记得我们第一次见面的场景吗？我们在老师的办公室里听老师讲话，你笑起来的样子像阳光一样治愈。</p>
+          <p>每当我看到你的笑脸，看你朝我跑过来的瞬间，我都特别幸福特别快乐。</p>
+          <p>当我们第一次接吻的时候，我看着你染上一抹粉红的笑脸，我知道我爱你爱的深沉。</p>
+          <p>当我搂着你睡觉的时候，我会想这是我的宝宝，她是这样的可爱。</p>
+          <p>当我们一起出去玩的时候，我们就像两只快乐的小狗，仿佛上辈子就已经认识。</p>
+          <p>未来的路还很长，我想和你一起去看更多的风景，一起经历更多的故事。</p>
+          <p>我爱你，不止今天，而是朝朝暮暮、岁岁年年。</p>
+          <p class="text-right font-medium mt-6">爱你的赵溢恩</p>
+          <p class="text-right text-gray-500">2024年11月10日</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二部分：照片展示区（可替换照片） -->
+    <section class="max-w-5xl mx-auto mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold text-love-purple mb-8 text-center">
+        <i class="fa fa-photo mr-2"></i> 我们的美好回忆
+      </h2>
+      
+      <!-- 照片网格（3列布局，适配手机） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 照片1：可替换src中的链接为你的照片 -->
+        <div class="rounded-xl overflow-hidden shadow-md photo-hover">
+          <img src="<a href="<a href="https://imgtu.com/upload/dvo5qowe/5f44b796cf34e58c125863adfa0712cf" target="_blank"><img src="https://imgtu.com/uploads/dvo5qowe/r-5f44b796cf34e58c125863adfa0712cf.webp" </a>
+        </div>
+        <!-- 照片2：可替换src中的链接为你的照片 -->
+        <div class="rounded-xl overflow-hidden shadow-md photo-hover">
+          <img src=<a href="https://imgtu.com/upload/ep409zj8/a1ad55b28be09687c34c694525296200" target="_blank"><img src="https://imgtu.com/uploads/ep409zj8/r-a1ad55b28be09687c34c694525296200.webp" alt="a1ad55b28be09687c34c694525296200.jpg" border="0"/></a> 
+        </div>
+        <!-- 照片3：可替换src中的链接为你的照片 -->
+        <div class="rounded-xl overflow-hidden shadow-md photo-hover">
+          <img src=<a href="https://imgtu.com/upload/epaa459j/6e535adf32e6ac20d97d56034e0c6eab" target="_blank"><img src="https://imgtu.com/uploads/epaa459j/r-6e535adf32e6ac20d97d56034e0c6eab.webp" alt="6e535adf32e6ac20d97d56034e0c6eab.jpg" border="0"/></a>
+        </div>
+        <!-- 照片4：可替换src中的链接为你的照片 -->
+        <div class="rounded-xl overflow-hidden shadow-md photo-hover">
+          <img src=<a href="https://imgtu.com/upload/epc16y9i/8652afe7c80fbbf65d4e3c6fc4c877d1" target="_blank"><img src="https://imgtu.com/uploads/epc16y9i/r-8652afe7c80fbbf65d4e3c6fc4c877d1.webp" alt="8652afe7c80fbbf65d4e3c6fc4c877d1.jpg" border="0"/></a>
+        </div>
+        <!-- 照片5：可替换src中的链接为你的照片 -->
+        <div class="rounded-xl overflow-hidden shadow-md photo-hover">
+          <img src=<a href="https://imgtu.com/upload/epfuqmox/c98f9ac47f79ef3dc9eda9c65177b7b0" target="_blank"><img src="https://imgtu.com/uploads/epfuqmox/r-c98f9ac47f79ef3dc9eda9c65177b7b0.webp" alt="c98f9ac47f79ef3dc9eda9c65177b7b0.jpg" border="0"/></a>
+        </div>
+        <!-- 照片6：可替换src中的链接为你的照片 -->
+        <div class="rounded-xl overflow-hidden shadow-md photo-hover">
+          <img src=<a href="https://imgtu.com/upload/epgxut0e/6ebb0f88d3522680effcdc9a718c0648" target="_blank"><img src="https://imgtu.com/uploads/epgxut0e/r-6ebb0f88d3522680effcdc9a718c0648.webp" alt="6ebb0f88d3522680effcdc9a718c0648.jpg" border="0"/></a>
+        </div>
+      </div>
+      
+      <!-- 提示文字（可编辑） -->
+      <p class="text-center text-gray-500 mt-6 text-sm">
+        每一张照片，都是我们爱情的见证 ✨
+      </p>
+    </section>
+
+    <!-- 第三部分：未来约定（可编辑） -->
+    <section class="max-w-3xl mx-auto">
+      <div class="bg-love-light rounded-2xl shadow-lg p-8 md:p-10 border border-love-purple/10">
+        <h2 class="text-2xl md:text-3xl font-bold text-love-purple mb-6 flex items-center">
+          <i class="fa fa-star text-love-purple mr-3 heart-float" style="animation-delay: 0.7s;"></i>
+        </h2>
+        <div class="space-y-4">
+          <!-- 约定列表：可编辑每一条内容 -->
+          <div class="flex items-start">
+            <i class="fa fa-check-circle text-love-pink mt-1 mr-3"></i>
+            <p class="text-gray-700">和你去世界各地旅游，看大好河山</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fa fa-check-circle text-love-pink mt-1 mr-3"></i>
+            <p class="text-gray-700">一起寻找美食，最好的美食就是和你开开心心一起吃的饭</p>
+          </div>
+          <div class="flex items-start">
+            <i class="fa fa-check-circle text-love-pink mt-1 mr-3"></i>
+            <p class="text-gray-700">永远信任彼此，包容彼此，一起变成更好的人</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚（浪漫落款） -->
+  <footer class="bg-love-purple/90 text-white py-8">
+    <div class="container mx-auto px-4 text-center">
+      <p class="mb-2">
+        <i class="fa fa-heart text-love-pink heart-float"></i>
+        专属我们的爱情纪念册
+      </p>
+      <p class="text-sm opacity-80">
+        制作于 <span id="currentYear">2024</span> 年 | 爱你不止三千遍
+      </p>
+    </div>
+  </footer>
+
+  <!-- 核心脚本（计算纪念天数+年份显示） -->
+  <script>
+    // 1. 计算纪念天数（关键：修改下面的日期为你们的相遇/确定关系日期）
+    const loveStartDate = new Date('2024-11-10'); // 格式：YYYY-MM-DD（必须是这个格式！）
+    
+    function calculateLoveDays() {
+      const today = new Date();
+      // 计算时间差（毫秒）
+      const timeDiff = today - loveStartDate;
+      // 转换为天数（毫秒→天）
+      const days = Math.floor(timeDiff / (1000 * 3600 * 24));
+      document.getElementById('loveDays').textContent = days;
+    }
+    
+    // 页面加载时计算一次，之后每天更新
+    calculateLoveDays();
+    setInterval(calculateLoveDays, 86400000); // 24小时更新一次
+
+    // 2. 显示当前年份（自动更新）
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
